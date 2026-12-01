@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=2.90.3');
+@import url('./settings-ui.css?rmv=2.91.1');
 
 #rabbit_mirror_theater_settings #rh_independent_excluded_params{min-width:0;margin:0;padding:10px;border:1px solid var(--SmartThemeBorderColor,currentColor);border-radius:8px;}
 #rabbit_mirror_theater_settings .rabbit-mirror-exclusion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;}
@@ -3790,6 +3790,28 @@ textarea.rm-wz-text{resize:vertical;line-height:1.6;}
 .rm-rs-text[hidden] { display: none; }
 
 #chat [data-rm-capture-slot][data-rm-capture-mounted="true"] { display: none !important; }
+
+#chat [data-rm-capture-slot]:is([data-rm-stow-ready="writing"], [data-rm-stow-ready="done"]) > details > summary {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+    list-style: none !important;
+    margin: 6px 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    text-align: center !important;
+}
+#chat [data-rm-capture-slot]:is([data-rm-stow-ready="writing"], [data-rm-stow-ready="done"]) > details > summary::-webkit-details-marker { display: none !important; }
+#chat [data-rm-capture-slot]:is([data-rm-stow-ready="writing"], [data-rm-stow-ready="done"]) > details > summary::marker { content: '' !important; }
+.rabbit-mirror-stow-art { display: block !important; line-height: 0 !important; pointer-events: none !important; filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) !important; }
+.rabbit-mirror-stow-art svg.rm-gp-scene { display: block !important; width: 84px !important; max-width: none !important; height: 60px !important; margin: 0 !important; overflow: visible !important; image-rendering: pixelated !important; position: static !important; }
+.rabbit-mirror-stow-caption { display: block !important; font-size: 12px !important; line-height: 1.5 !important; opacity: .72; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+    .rabbit-mirror-stow-art * { animation: none !important; }
+    .rabbit-mirror-stow-art .rm-gp-err-frame-0 { opacity: 1 !important; }
+}
 details[data-rm-capture] [data-rm-capture-topic] {
     margin: 0 0 .9em !important;
     font-size: .86em !important;
