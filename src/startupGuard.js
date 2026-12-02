@@ -665,6 +665,98 @@ async function notifyHidden({ kind, culprits, detail, styleSources = [] }) {
     });
     return result;
 }
+const STYLE_MARKS = [['--rm-style-ready', 'style.css'], ['--rm-settings-style-ready', 'settings-ui.css']];
+let styleHealing = null;
+function styleMarked(name) {
+    try {
+        return !!globalThis.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    catch {
+        return true;
+    }
+}
+export function rabbitMirrorStylesMissing() {
+    if (typeof document === 'undefined' || !document.documentElement)
+        return [];
+    return STYLE_MARKS.filter(([name]) => !styleMarked(name)).map(([, file]) => file);
+}
+function ownStyleLinks(file) {
+    const links = [];
+    for (const link of document.querySelectorAll('link[rel~="stylesheet"]')) {
+        const href = String(link.href || '').replace(/[?#].*$/, '');
+        if (isOwnUrl(link.href) && href.endsWith(`/${file}`))
+            links.push(link);
+    }
+    return links;
+}
+function linkSettled(link) {
+    try {
+        return !!link.sheet;
+    }
+    catch {
+        return true;
+    }
+}
+function waitStyleLink(link, ms) {
+    return new Promise(resolve => {
+        if (linkSettled(link)) {
+            resolve();
+            return;
+        }
+        let timer = 0;
+        const done = () => { clearTimeout(timer); link.removeEventListener('load', done); link.removeEventListener('error', done); resolve(); };
+        timer = setTimeout(done, ms);
+        link.addEventListener('load', done);
+        link.addEventListener('error', done);
+    });
+}
+export function ensureRabbitMirrorStyles({ timeoutMs = 8000 } = {}) {
+    if (disposed || !rabbitMirrorStylesMissing().length)
+        return Promise.resolve({ ok: true });
+    if (styleHealing)
+        return styleHealing;
+    styleHealing = (async () => {
+        const pending = STYLE_MARKS.flatMap(([, file]) => ownStyleLinks(file)).filter(link => !linkSettled(link));
+        await Promise.all(pending.map(link => waitStyleLink(link, timeoutMs)));
+        let missing = rabbitMirrorStylesMissing();
+        if (!missing.length || disposed)
+            return { ok: true };
+        const files = missing.includes('style.css') ? STYLE_MARKS.map(([, file]) => file) : missing;
+        const stamp = Date.now().toString(36);
+        const links = files.map(file => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = `${BASE_URL}${file}?rmv=${encodeURIComponent(RUNTIME_VERSION)}&rmfix=${stamp}`;
+            link.dataset.rabbitMirrorStyleFix = file;
+            (document.head || document.documentElement).append(link);
+            return link;
+        });
+        await Promise.all(links.map(link => waitStyleLink(link, timeoutMs)));
+        missing = rabbitMirrorStylesMissing();
+        return missing.length ? { ok: false, reloaded: files, missing } : { ok: true, reloaded: files };
+    })().finally(() => { styleHealing = null; });
+    return styleHealing;
+}
+export async function checkRabbitMirrorStyles(options = {}) {
+    const result = await ensureRabbitMirrorStyles(options);
+    if (result.ok || disposed)
+        return result;
+    const signature = 'styles:missing';
+    const shown = (globalThis.__rabbitMirrorStartupNoticesShown ??= new Set());
+    if (reportedFailures.has(signature) || shown.has(signature))
+        return result;
+    reportedFailures.add(signature);
+    shown.add(signature);
+    showNotice({
+        title: '兔子镜',
+        lines: [
+            '兔子镜的样式没加载上，所以界面是一片白框、图标特别大。',
+            '请刷新一下网页（TT 里可以把 App 彻底关掉再打开）。还是这样的话，到「管理扩展」里更新或重装兔子镜。',
+        ],
+        actions: [copyAction(`样式没加载上：${(result.missing || []).join('、')}`), closeAction],
+    });
+    return result;
+}
 export async function checkRabbitMirrorDuplicateInstall() {
     if (disposed)
         return null;
