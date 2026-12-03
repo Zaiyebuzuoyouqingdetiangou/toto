@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=2.91.16');
+@import url('./settings-ui.css?rmv=2.92.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -3826,4 +3826,154 @@ details[data-rm-capture] [data-rm-capture-cut] {
     border-top: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
     font-size: .86em !important;
     opacity: .72;
+}
+
+[data-rm-plot-panel]{
+  --rmp-ink: var(--rh-text, var(--SmartThemeBodyColor, #e6e4dd));
+  --rmp-accent: var(--rh-primary, var(--SmartThemeQuoteColor, #c98bb0));
+  --rmp-card: var(--rh-card, var(--SmartThemeBlurTintColor, rgba(30, 33, 44, .96)));
+  --rmp-soft: color-mix(in srgb, var(--rmp-ink) 64%, transparent);
+  --rmp-line: color-mix(in srgb, var(--rmp-ink) 17%, transparent);
+  --rmp-fill: color-mix(in srgb, var(--rmp-ink) 5%, transparent);
+  --rmp-on: color-mix(in srgb, var(--rmp-accent) 14%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 12px 10px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  background: rgba(0, 0, 0, .34);
+  font-family: inherit;
+  text-align: left;
+}
+@media (min-width: 720px){ [data-rm-plot-panel]{ align-items: center; } }
+[data-rm-plot-panel] *{ box-sizing: border-box; }
+[data-rm-plot-panel] [hidden]{ display: none !important; }
+[data-rm-plot-panel] .rmp-sheet{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(440px, 100%);
+  max-height: min(86vh, 86dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 0;
+  border: 1px solid var(--rmp-line);
+  border-radius: 16px;
+  background-color: var(--rmp-card);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  color: var(--rmp-ink);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .12);
+  font-size: 14px;
+  line-height: 1.5;
+}
+[data-rm-plot-panel] .rmp-head{ display: flex; gap: 10px; align-items: flex-start; }
+[data-rm-plot-panel] .rmp-head-text{ flex: 1; min-width: 0; }
+[data-rm-plot-panel] .rmp-title{ font-size: 16px; font-weight: 700; letter-spacing: .02em; overflow-wrap: anywhere; }
+[data-rm-plot-panel] .rmp-sub{ margin-top: 2px; font-size: 12px; color: var(--rmp-soft); overflow-wrap: anywhere; }
+[data-rm-plot-panel] .rmp-close{
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin: -8px -8px 0 0; padding: 0; border: 0; border-radius: 12px;
+  background: transparent; color: var(--rmp-ink); cursor: pointer;
+}
+[data-rm-plot-panel] .rmp-tabs{ display: flex; gap: 6px; padding: 3px; border-radius: 12px; background: var(--rmp-fill); }
+[data-rm-plot-panel] .rmp-tab{
+  flex: 1; min-height: 40px; margin: 0; border: 0; border-radius: 10px; background: transparent;
+  color: var(--rmp-soft); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+[data-rm-plot-panel] .rmp-tab[aria-selected="true"]{ background: var(--rmp-card); color: var(--rmp-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+[data-rm-plot-panel] .rmp-block{ display: flex; flex-direction: column; gap: 6px; }
+[data-rm-plot-panel] .rmp-label{ font-size: 12px; font-weight: 600; color: var(--rmp-soft); }
+[data-rm-plot-panel] .rmp-hint{ font-size: 12px; color: var(--rmp-soft); overflow-wrap: anywhere; }
+[data-rm-plot-panel] .rmp-notice{
+  padding: 8px 10px; border-left: 2px solid var(--rmp-accent); border-radius: 4px;
+  background: var(--rmp-fill); font-size: 12px; overflow-wrap: anywhere;
+}
+[data-rm-plot-panel] .rmp-chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+[data-rm-plot-panel] .rmp-chip{
+  min-height: 36px; margin: 0; padding: 0 14px; border: 1px solid var(--rmp-line); border-radius: 999px;
+  background: transparent; color: var(--rmp-ink); font: inherit; font-size: 13px; cursor: pointer;
+}
+[data-rm-plot-panel] .rmp-chip[aria-pressed="true"]{ border-color: var(--rmp-accent); background: var(--rmp-on); font-weight: 700; }
+[data-rm-plot-panel] .rmp-inline{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[data-rm-plot-panel] .rmp-between{ justify-content: space-between; }
+[data-rm-plot-panel] .rmp-input{
+  flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 6px 10px; border: 1px solid var(--rmp-line); border-radius: 10px;
+  outline: none; background: var(--rmp-fill); color: var(--rmp-ink); -webkit-text-fill-color: currentColor; font: inherit; font-size: 14px; box-shadow: none;
+}
+[data-rm-plot-panel] .rmp-input:focus-visible{ border-color: var(--rmp-accent); }
+[data-rm-plot-panel] .rmp-num{ flex: 0 0 76px; width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+[data-rm-plot-panel] .rmp-toggle{ display: flex; gap: 10px; align-items: center; min-height: 40px; font-size: 14px; cursor: pointer; }
+[data-rm-plot-panel] .rmp-check{ flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--rmp-accent); cursor: pointer; }
+[data-rm-plot-panel] .rmp-fold{ display: flex; flex-direction: column; gap: 6px; padding-left: 32px; }
+[data-rm-plot-panel] .rmp-row{ display: flex; gap: 12px; align-items: center; }
+[data-rm-plot-panel] .rmp-row-text{ flex: 1; min-width: 0; }
+[data-rm-plot-panel] .rmp-step{ display: flex; gap: 4px; align-items: center; }
+[data-rm-plot-panel] .rmp-step-btn{
+  width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid var(--rmp-line); border-radius: 12px;
+  background: transparent; color: var(--rmp-ink); font: inherit; font-size: 20px; cursor: pointer;
+}
+[data-rm-plot-panel] .rmp-step-value{ width: 36px; text-align: center; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-rm-plot-panel] .rmp-list{ display: flex; flex-direction: column; gap: 8px; }
+[data-rm-plot-panel] .rmp-item{
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--rmp-line); border-radius: 12px;
+}
+[data-rm-plot-panel] .rmp-item[data-on="true"]{ border-color: var(--rmp-accent); background: var(--rmp-on); }
+[data-rm-plot-panel] .rmp-item-text{ flex: 1; min-width: 0; cursor: pointer; }
+[data-rm-plot-panel] .rmp-item-title{ font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+[data-rm-plot-panel] .rmp-item-body{ margin-top: 2px; font-size: 13px; color: var(--rmp-soft); overflow-wrap: anywhere; white-space: pre-line; }
+[data-rm-plot-panel] .rmp-item-meta{ margin-top: 4px; font-size: 11px; color: var(--rmp-soft); overflow-wrap: anywhere; }
+[data-rm-plot-panel] .rmp-item-side{ flex: none; display: flex; flex-direction: column; gap: 6px; }
+[data-rm-plot-panel] .rmp-pending{
+  display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rmp-accent); border-radius: 12px; background: var(--rmp-on);
+}
+[data-rm-plot-panel] .rmp-paths{ margin: 0; padding-left: 18px; font-size: 13px; color: var(--rmp-soft); }
+
+[data-rm-plot-panel] .rmp-actions{ display: flex; gap: 10px; align-items: center; }
+[data-rm-plot-panel] .rmp-actions:last-child,
+[data-rm-plot-panel] .rmp-hint:last-child{ padding-bottom: 14px; }
+[data-rm-plot-panel] .rmp-bar{
+  position: sticky; bottom: 0; z-index: 1; margin: 0 -14px; padding: 12px 14px 14px !important;
+  border-top: 1px solid var(--rmp-line); background-color: var(--rmp-card);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+[data-rm-plot-panel] .rmp-count{ flex: none; font-size: 13px; color: var(--rmp-soft); }
+[data-rm-plot-panel] .rmp-go{
+  flex: 1; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: 12px;
+  background: var(--rmp-accent); color: #fff; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .04em; cursor: pointer;
+}
+[data-rm-plot-panel] .rmp-go-alt{ border: 1px solid var(--rmp-accent); background: transparent; color: var(--rmp-ink); }
+[data-rm-plot-panel] .rmp-go:disabled{ opacity: .45; cursor: default; }
+[data-rm-plot-panel] .rmp-ghost{
+  flex: none; min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--rmp-line); border-radius: 12px;
+  background: transparent; color: var(--rmp-ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+[data-rm-plot-panel] .rmp-small{ padding: 0 12px; font-size: 13px; }
+[data-rm-plot-panel] .rmp-quiet{ border-color: transparent; color: var(--rmp-soft); }
+[data-rm-plot-panel] .rmp-link{
+  min-height: 36px; margin: 0; padding: 0 6px; border: 0; background: transparent; color: var(--rmp-accent); font: inherit; font-size: 13px; cursor: pointer;
+}
+
+[data-rm-plot-panel] .rmp-wait-art{ display: flex; justify-content: center; padding: 10px 0; border-radius: 12px; background: #efe9e2; }
+[data-rm-plot-panel][data-rm-gp-dark="true"] .rmp-wait-art{ background: #8a8390; }
+[data-rm-plot-panel] .rm-pi-stir{ display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+[data-rm-plot-panel] .rm-pi-stir-a{ animation: rm-pi-stir-a .9s steps(1) infinite; }
+[data-rm-plot-panel] .rm-pi-stir-b{ animation: rm-pi-stir-b .9s steps(1) infinite; }
+@keyframes rm-pi-stir-a{ 0%{ opacity: 1; } 50%{ opacity: 0; } }
+@keyframes rm-pi-stir-b{ 0%{ opacity: 0; } 50%{ opacity: 1; } }
+[data-rm-plot-panel] .rmp-wait-steps{ display: flex; flex-direction: column; gap: 6px; }
+[data-rm-plot-panel] .rmp-wait-step{ display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--rmp-soft); }
+[data-rm-plot-panel] .rmp-wait-step[data-state="now"]{ color: var(--rmp-ink); font-weight: 700; }
+[data-rm-plot-panel] .rmp-wait-step[data-state="todo"]{ opacity: .6; }
+[data-rm-plot-panel] .rmp-wait-dot{ flex: none; width: 18px; text-align: center; color: var(--rmp-accent); }
+[data-rm-plot-panel] .rmp-wait-step[data-state="now"] .rmp-wait-dot{ animation: rm-pi-pulse 1.2s ease-in-out infinite; }
+@keyframes rm-pi-pulse{ 0%, 100%{ opacity: 1; } 50%{ opacity: .35; } }
+[data-rm-plot-panel] .rmp-wait-extra{ margin-left: auto; font-size: 12px; font-weight: 400; color: var(--rmp-soft); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce){
+  [data-rm-plot-panel] .rm-pi-stir-a, [data-rm-plot-panel] .rm-pi-stir-b, [data-rm-plot-panel] .rmp-wait-dot{ animation: none !important; }
+  [data-rm-plot-panel] .rm-pi-stir-b{ opacity: 0; }
 }
