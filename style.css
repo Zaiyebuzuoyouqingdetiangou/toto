@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=2.92.1');
+@import url('./settings-ui.css?rmv=2.92.2');
 
 :root { --rm-style-ready: 1; }
 
@@ -3829,13 +3829,6 @@ details[data-rm-capture] [data-rm-capture-cut] {
 }
 
 [data-rm-plot-panel]{
-  --rmp-ink: var(--rh-text, var(--SmartThemeBodyColor, #e6e4dd));
-  --rmp-accent: var(--rh-primary, var(--SmartThemeQuoteColor, #c98bb0));
-  --rmp-card: var(--rh-card, var(--SmartThemeBlurTintColor, rgba(30, 33, 44, .96)));
-  --rmp-soft: color-mix(in srgb, var(--rmp-ink) 64%, transparent);
-  --rmp-line: color-mix(in srgb, var(--rmp-ink) 17%, transparent);
-  --rmp-fill: color-mix(in srgb, var(--rmp-ink) 5%, transparent);
-  --rmp-on: color-mix(in srgb, var(--rmp-accent) 14%, transparent);
   position: fixed;
   inset: 0;
   z-index: 10060;
@@ -3851,7 +3844,15 @@ details[data-rm-capture] [data-rm-capture-cut] {
 @media (min-width: 720px){ [data-rm-plot-panel]{ align-items: center; } }
 [data-rm-plot-panel] *{ box-sizing: border-box; }
 [data-rm-plot-panel] [hidden]{ display: none !important; }
+
 [data-rm-plot-panel] .rmp-sheet{
+  --rmp-ink: var(--rh-text, var(--SmartThemeBodyColor, #e6e4dd));
+  --rmp-accent: var(--rh-primary, var(--SmartThemeQuoteColor, #c98bb0));
+  --rmp-card: var(--rh-card, var(--SmartThemeBlurTintColor, rgba(30, 33, 44, .96)));
+  --rmp-soft: color-mix(in srgb, var(--rmp-ink) 64%, transparent);
+  --rmp-line: color-mix(in srgb, var(--rmp-ink) 17%, transparent);
+  --rmp-fill: color-mix(in srgb, var(--rmp-ink) 5%, transparent);
+  --rmp-on: color-mix(in srgb, var(--rmp-accent) 14%, transparent);
   display: flex;
   flex-direction: column;
   gap: 12px;
