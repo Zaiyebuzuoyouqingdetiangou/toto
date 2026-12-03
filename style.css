@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=2.92.0');
+@import url('./settings-ui.css?rmv=2.92.1');
 
 :root { --rm-style-ready: 1; }
 
@@ -3931,6 +3931,12 @@ details[data-rm-capture] [data-rm-capture-cut] {
 [data-rm-plot-panel] .rmp-pending{
   display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rmp-accent); border-radius: 12px; background: var(--rmp-on);
 }
+[data-rm-plot-panel] .rmp-offer{
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--rmp-accent); border-radius: 12px; background: var(--rmp-on);
+}
+[data-rm-plot-panel] .rmp-tags .rmp-chip{ min-height: 32px; padding: 0 10px; font-size: 12px; }
+[data-rm-plot-panel] .rmp-wait-text{ min-width: 0; overflow-wrap: anywhere; }
+[data-rm-plot-panel] .rmp-wait-extra{ flex: none; }
 [data-rm-plot-panel] .rmp-paths{ margin: 0; padding-left: 18px; font-size: 13px; color: var(--rmp-soft); }
 
 [data-rm-plot-panel] .rmp-actions{ display: flex; gap: 10px; align-items: center; }
