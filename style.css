@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=2.95.3');
+@import url('./settings-ui.css?rmv=2.96.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -3934,9 +3934,6 @@ details[data-rm-capture] [data-rm-capture-cut] {
 
 [data-rm-plot-panel] .rmp-item-thread{ margin-top: 6px; padding-left: 8px; border-left: 2px solid var(--rmp-accent); font-size: 12px; line-height: 1.5; color: var(--rmp-soft); overflow-wrap: anywhere; }
 [data-rm-plot-panel] .rmp-item-thread[data-rm-plot-thread="off"]{ opacity: .7; border-left: 2px dashed var(--rmp-line); }
-[data-rm-plot-panel] .rmp-musing{ font-size: 12px; color: var(--rmp-soft); }
-[data-rm-plot-panel] .rmp-musing > summary{ cursor: pointer; min-height: 32px; display: flex; align-items: center; }
-[data-rm-plot-panel] .rmp-musing-text{ margin-top: 6px; max-height: 40vh; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 [data-rm-plot-panel] .rmp-item-side{ flex: none; display: flex; flex-direction: column; gap: 6px; }
 [data-rm-plot-panel] .rmp-pending{
   display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rmp-accent); border-radius: 12px; background: var(--rmp-on);
