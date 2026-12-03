@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=2.94.0');
+@import url('./settings-ui.css?rmv=2.95.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -3981,6 +3981,11 @@ details[data-rm-capture] [data-rm-capture-cut] {
 [data-rm-plot-panel] .rm-pi-stir-b{ animation: rm-pi-stir-b .9s steps(1) infinite; }
 @keyframes rm-pi-stir-a{ 0%{ opacity: 1; } 50%{ opacity: 0; } }
 @keyframes rm-pi-stir-b{ 0%{ opacity: 0; } 50%{ opacity: 1; } }
+
+[data-rm-plot-panel] .rmp-progress{ display: flex; align-items: center; gap: 10px; }
+[data-rm-plot-panel] .rmp-progress-track{ flex: 1 1 auto; min-width: 0; height: 8px; border-radius: 999px; background: var(--rmp-line); overflow: hidden; }
+[data-rm-plot-panel] .rmp-progress-fill{ display: block; width: 100%; height: 100%; border-radius: 999px; background: var(--rmp-accent); transform: translateX(-100%); transition: transform .9s linear; }
+[data-rm-plot-panel] .rmp-progress-pct{ flex: none; min-width: 3.2em; text-align: right; font-size: 13px; font-weight: 700; color: var(--rmp-ink); font-variant-numeric: tabular-nums; }
 [data-rm-plot-panel] .rmp-wait-steps{ display: flex; flex-direction: column; gap: 6px; }
 [data-rm-plot-panel] .rmp-wait-step{ display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--rmp-soft); }
 [data-rm-plot-panel] .rmp-wait-step[data-state="now"]{ color: var(--rmp-ink); font-weight: 700; }
@@ -3991,5 +3996,6 @@ details[data-rm-capture] [data-rm-capture-cut] {
 [data-rm-plot-panel] .rmp-wait-extra{ margin-left: auto; font-size: 12px; font-weight: 400; color: var(--rmp-soft); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce){
   [data-rm-plot-panel] .rm-pi-stir-a, [data-rm-plot-panel] .rm-pi-stir-b, [data-rm-plot-panel] .rmp-wait-dot{ animation: none !important; }
+  [data-rm-plot-panel] .rmp-progress-fill{ transition: none !important; }
   [data-rm-plot-panel] .rm-pi-stir-b{ opacity: 0; }
 }

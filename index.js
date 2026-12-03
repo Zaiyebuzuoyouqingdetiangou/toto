@@ -1,2 +1,2 @@
-import './src/startupGuard.js?rmv=2.94.0';
-export * from './rm-main.js?rmv=2.94.0';
+import './src/startupGuard.js?rmv=2.95.0';
+export * from './rm-main.js?rmv=2.95.0';
