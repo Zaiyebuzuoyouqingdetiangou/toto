@@ -3942,16 +3942,27 @@ details[data-rm-capture] [data-rm-capture-cut] {
 [data-rm-plot-panel]{
   position: fixed;
   inset: 0;
-  z-index: 10060;
+  width: 100%;
+  width: 100vw;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  z-index: 2147483020;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   box-sizing: border-box;
-  padding: 12px 10px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 10px calc(env(safe-area-inset-bottom, 0px) + 10px);
   background: rgba(0, 0, 0, .34);
+  color: inherit;
   font-family: inherit;
   text-align: left;
+  overflow: hidden;
 }
+[data-rm-plot-panel]::backdrop{ background: transparent; }
 @media (min-width: 720px){ [data-rm-plot-panel]{ align-items: center; } }
 [data-rm-plot-panel] *{ box-sizing: border-box; }
 [data-rm-plot-panel] [hidden]{ display: none !important; }
@@ -3968,7 +3979,7 @@ details[data-rm-capture] [data-rm-capture-cut] {
   flex-direction: column;
   gap: 12px;
   width: min(440px, 100%);
-  max-height: min(86vh, 86dvh);
+  max-height: min(86vh, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px));
   overflow: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
