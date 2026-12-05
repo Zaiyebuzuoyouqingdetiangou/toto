@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.0.8');
+@import url('./settings-ui.css?rmv=3.0.9');
 
 :root { --rm-style-ready: 1; }
 
@@ -505,6 +505,36 @@ toto[data-rabbit-mirror="true"][data-rabbit-mirror] :is(input, textarea, kbd, sa
 #rabbit_mirror_theater_settings .rh-ui-mini-btn.rh-ui-mini-primary {
     border-color: var(--rh-primary, currentColor);
     background: color-mix(in srgb, var(--rh-primary, currentColor) 18%, transparent);
+}
+#rabbit_mirror_theater_settings .rh-ui-quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+#rabbit_mirror_theater_settings .rh-ui-quick-pill {
+    flex: 1 1 auto;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rh-border, color-mix(in srgb, currentColor 20%, transparent));
+    background: var(--rh-card, color-mix(in srgb, currentColor 4%, transparent));
+    color: var(--rh-text, inherit);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+#rabbit_mirror_theater_settings .rh-ui-status-strip {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--rh-border, color-mix(in srgb, currentColor 16%, transparent));
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--rh-muted, inherit);
+    overflow-wrap: anywhere;
 }
 
 [data-rabbit-mirror-tool-entry-host] {
