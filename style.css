@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.0.6');
+@import url('./settings-ui.css?rmv=3.2.1');
 
 :root { --rm-style-ready: 1; }
 
@@ -454,6 +454,11 @@ toto[data-rabbit-mirror="true"][data-rabbit-mirror] :is(input, textarea, kbd, sa
     color: var(--rh-text, inherit);
     box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
 }
+
+#rabbit_mirror_theater_settings #rh_independent_api_fields > * {
+    min-width: 0;
+    max-width: 100%;
+}
 #rabbit_mirror_theater_settings .rh-ui-conn-status {
     padding: 7px 10px;
     border-radius: 10px;
@@ -463,6 +468,9 @@ toto[data-rabbit-mirror="true"][data-rabbit-mirror] :is(input, textarea, kbd, sa
     line-height: 1.5;
 }
 #rabbit_mirror_theater_settings .rh-ui-inline-section {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 12px;
     margin: 0 0 10px;
     border: 1px solid var(--rh-border, color-mix(in srgb, currentColor 15%, transparent));
@@ -2798,6 +2806,11 @@ dialog.rabbit-mirror-top-layer-modal #rh_advanced_menu {
 [data-rm-gp-dark="true"] .rm-gp-px-fur-dk{fill:#2a272e !important;}
 [data-rm-gp-dark="true"] .rm-gp-px-eye{fill:#f4eef0 !important;}
 
+[data-rm-gp-dark="true"] .rm-gp-px-ink{fill:#8f8798 !important;}
+[data-rm-gp-dark="true"] .rm-gp-px-room-ink{fill:#8f8798 !important;}
+[data-rm-gp-dark="true"] .rm-gp-px-room-cat-rim{fill:#a9a1b3 !important;}
+[data-rm-gp-dark="true"] .rm-gp-room-cat-tail .rm-gp-px-room-cat{fill:#a9a1b3 !important;}
+
 [data-rm-gp-dark="true"] .rm-gp-px-wear-net{fill:#c9bfc6 !important;}
 
 .rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"]{
@@ -3768,7 +3781,7 @@ dialog[data-rm-face-demo] > [data-rm-demo-pill] > button{ min-height:30px !impor
   filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) !important; }
 .rabbit-mirror-generation-progress[data-rm-gp-phase="sewing"] .rm-gp-chase-strip{ animation:rm-gp-chase-run 6.4s steps(16,end) infinite; }
 @keyframes rm-gp-chase-run{ from{ transform:translateX(0); } to{ transform:translateX(-640px); } }
-.rabbit-mirror-generation-progress[data-rm-gp-chase]:is([data-rm-gp-phase="sewing"],[data-rm-gp-phase="sewn"],[data-rm-gp-phase="finishing"]) .rm-gp-sprite :is(.rm-gp-room-cat,.rm-gp-room-yarn){ display:none; }
+.rabbit-mirror-generation-progress[data-rm-gp-chase]:is([data-rm-gp-phase="sewing"],[data-rm-gp-phase="sewn"],[data-rm-gp-phase="finishing"]) .rm-gp-sprite :is(.rm-gp-room-cat,.rm-gp-room-cat-tail,.rm-gp-room-yarn){ display:none; }
 
 @media (prefers-reduced-motion: reduce){ .rabbit-mirror-generation-progress .rm-gp-chase-strip{ animation:none !important; } }
 
