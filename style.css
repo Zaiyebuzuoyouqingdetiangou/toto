@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.3.0');
+@import url('./settings-ui.css?rmv=3.4.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -208,6 +208,21 @@ toto[data-rabbit-mirror="true"][data-rabbit-mirror] :is(input, textarea, kbd, sa
 #chat [data-rm-inline-face-view="4"]:has(> [data-rm-inline-face-n="4"]) > details[data-rm-inline-face-n]:not([data-rm-inline-face-n="4"]) + [data-rm-face-swipe-host],
 #chat [data-rm-inline-face-view="4"]:has(> [data-rm-inline-face-n="4"]) > details[data-rm-inline-face-n]:not([data-rm-inline-face-n="4"]) + [data-rm-face-swipe-host] + [data-rm-face-swipe-host] {
   display: none !important;
+}
+
+details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed],
+#chat details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed],
+#chat details[data-rm-face-removed="true"][data-rm-face-removed] + [data-rm-face-swipe-host],
+#chat details[data-rm-face-removed="true"][data-rm-face-removed] + [data-rm-face-swipe-host] + [data-rm-face-swipe-host] {
+    display: none !important;
+}
+#chat toto:has(> details[data-rm-face-removed="true"]) {
+    display: none !important;
+}
+
+#chat details:has(> summary + [data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]),
+#chat toto:has(> details > summary + [data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]) {
+    display: none !important;
 }
 
 [data-rm-draw-notes][data-rm-draw-notes],
