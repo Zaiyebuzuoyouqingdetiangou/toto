@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.4.4');
+@import url('./settings-ui.css?rmv=3.4.5');
 
 :root { --rm-style-ready: 1; }
 
@@ -475,7 +475,7 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     max-width: 100%;
 }
 
-#rabbit_mirror_theater_settings :is([style*="display:grid"], [style*="display: grid"]) > *,
+#rabbit_mirror_theater_settings .rh-inline-grid > *,
 #rabbit_mirror_theater_settings .flex-container,
 #rabbit_mirror_theater_settings .flex-container > :is(select, input, label) {
     min-width: 0;
