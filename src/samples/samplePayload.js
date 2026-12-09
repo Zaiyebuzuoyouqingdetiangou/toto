@@ -10,6 +10,8 @@
 //      2.78.13 用户手动点「发给作者」的，另带几个数：屏幕宽高、这一面宽高、是不是展开着，最后点的是哪一种控件
 //      （只有标签名和兔子镜认的控件名，比如 button:data-rm-next）、点完变没变、点了多久以前。
 //   2. 失败回执：副 API 没生成出来时的错误类别、模型型号和几个数字。没有任何一段文字。
+//      3.8.7 起模型回了字、却不是完整兔子镜的，另带回复的结构数字（几种标签开了几个合了几个、代码块记号几个、
+//      第一个和最后一个标签名、一共多少字），只有英文和数字。
 //   3. 报告（2.79.0）：工具里各处「📮 发给作者」，只有用户自己点、在小窗里再点「直接发送」或写完备注点「发送」才发，从不自动发
 //      （小窗里「看看会发什么」能把要发的原样摊开）。用户自己写的备注原样带上（最多 500 字）。
 //      是兔子镜自己写的诊断文字（存档清单、闪退自查、卡顿自查……），本来就不含聊天正文；发之前再过一遍 scrubReportText：
@@ -167,8 +169,34 @@ export function failureReceiptFields(record) {
         ...(count(outcome.errorStatus) !== null ? { errorStatus: count(outcome.errorStatus) } : {}),
         ...(outcome.errorKind ? { errorKind: ascii(outcome.errorKind, 24) } : {}),
         ...(outcome.errorText ? { errorText: ascii(outcome.errorText, 120) } : {}),
+        // 3.8.7 模型回了字、却不是完整兔子镜（没写完、读不出、空壳）：带上回复的结构数字（几个标签开合、有没有代码块、第一个和最后一个标签、多少字），
+        // 只有英文和数字，一个字的内容都不带。以前这种回执只有「回了多少字」，看不出模型写成了什么样。
+        ...(/INCOMPLETE|TRUNCATED|UNPARSED|EMPTY_SHELL/.test(String(outcome.code || '')) && String(record?.response?.text || '').trim()
+            ? { structure: ascii(outputStructureFacts(record.response.text), 300) } : {}),
     };
 }
+// 2.22.6 判成「不完整」的样本：打码骨架里看不出为什么（骨架是重新排过的），这里按模型原样的回复记下结构：
+// 各种标签开了几个、合了几个，有没有 Markdown 代码块，结尾停在哪，</toto> 有没有出现在属性值或思路里。只有英文和数字，没有正文。
+export function outputStructureFacts(text) {
+    const raw = String(text || '');
+    const pair = tag => `${tag} ${(raw.match(new RegExp(`<${tag}\\b`, 'gi')) || []).length}/${(raw.match(new RegExp(`</${tag}\\s*>`, 'gi')) || []).length}`;
+    // 结尾停在哪：只记最后一个标签名、后面还有没有字（字本身不记）。
+    const tags = [...raw.matchAll(/<\/?[a-zA-Z][a-zA-Z0-9-]*/g)];
+    const last = tags.at(-1);
+    const after = last ? raw.slice(last.index).replace(/^<\/?[a-zA-Z][a-zA-Z0-9-]*[^>]*>?/, '').trim().length : 0;
+    const lastStyle = raw.lastIndexOf('<style'), lastStyleEnd = raw.lastIndexOf('</style');
+    // 3.8.7 第一个标签是什么、一共开了几个标签：回复里一个 <toto>、<details> 都没有时（整段放进代码块、没套外壳），看得出写成了什么样
+    const first = tags.find(tag => !tag[0].startsWith('</'));
+    const facts = [pair('toto'), pair('details'), pair('summary'), pair('style'), pair('rm-think'),
+        `tags ${tags.filter(tag => !tag[0].startsWith('</')).length}`, first ? `first-tag ${first[0].slice(0, 24)}` : '',
+        `fence ${(raw.match(/```/g) || []).length}`, `chars ${raw.length}`,
+        lastStyle > lastStyleEnd ? 'ends-inside-style' : '',
+        /="[^"]*<\/?toto\b/i.test(raw) ? 'toto-tag-inside-attribute' : '',
+        /<rm-think\b[^>]*>[^]*?<\/?(?:toto|details)\b[^]*?<\/rm-think>/i.test(raw) ? 'tag-inside-rm-think' : '',
+        last ? `last-tag ${last[0].slice(0, 24)}${/>/.test(raw.slice(last.index, last.index + 400)) ? '' : '(unclosed)'} then ${after} chars` : 'no-tags'];
+    return facts.filter(Boolean).join(', ');
+}
+
 /** 同一种失败认成同一张回执用的签名（错误、模型、版本、结束原因、帧的样子）。 */
 export function receiptSignature(receipt) {
     return [receipt.code, receipt.phase, receipt.model, receipt.version, receipt.transport?.finishReason, receipt.transport?.failureCategory, receipt.transport?.lastFrameKeys || ''].join('|');
