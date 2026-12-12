@@ -209,7 +209,8 @@ const RECEIPT_KEYS = ['id', 'version', 'code', 'phase', 'model', 'stream', 'maxT
 // 2.77.1 再多两样：最后一步之后页面还活了多久（stepS）、这份聊天一共多少楼（chat；messages 只是页面上摆着的那几楼）
 // 2.83.7 再多四样：网页字体文件几个、一共多少 KB（fontFiles、fontKB），内嵌页面里兔子镜自己的几个（ownFrames）、别的里面一共多少节点（frameNodes）
 // 2.90.3 再多两样：这份聊天存成文件约多少 KB、其中兔子镜多少 KB（chatKB、totoKB）
-const PAGE_KEYS = ['gapS', 'ageS', 'fgS', 'stepS', 'up', 'hidden', 'nodes', 'messages', 'chat', 'faces', 'busy', 'images', 'drawn', 'drawnMP', 'imgMP', 'canvases', 'canvasMP', 'iframes', 'ownFrames', 'frameNodes', 'fonts', 'fontFiles', 'fontKB', 'anims', 'heapMB', 'vw', 'vh', 'dpr', 'chatKB', 'totoKB'];
+// 3.11.12 再多一样：读好的字体包里兔子镜自己的几包（ownFonts）
+const PAGE_KEYS = ['gapS', 'ageS', 'fgS', 'stepS', 'up', 'hidden', 'nodes', 'messages', 'chat', 'faces', 'busy', 'images', 'drawn', 'drawnMP', 'imgMP', 'canvases', 'canvasMP', 'iframes', 'ownFrames', 'frameNodes', 'fonts', 'ownFonts', 'fontFiles', 'fontKB', 'anims', 'heapMB', 'vw', 'vh', 'dpr', 'chatKB', 'totoKB'];
 export const RELOAD_PAGE_KEYS = PAGE_KEYS;
 /** 页面突然没了：只留几个数字和英文代号拼成回执（编号由调用方按 receiptSignature 算）。 */
 export function pageReloadReceiptFields(ended, version = '') {
