@@ -88,8 +88,45 @@ function contentPlaceholder(inner, keys) {
     const length = Math.max(1, Math.min(8, [...inner.replace(/\\[0-9a-f]{1,6}\s?/gi, 'x').replace(/\\./g, 'x')].length));
     return (index < pool.length ? pool[index] : (narrow ? 'x' : 'X')).repeat(length);
 }
+// 3.12.10 url(…) 整个换成 url()：以前用正则「url( 到第一个 )」，可画在样式里的噪点纹理是一整张内嵌的 SVG
+// （url("data:image/svg+xml,<svg …><filter id='n'>…</filter><rect filter='url(#n)' opacity='0.08'/></svg>")），
+// 里面自己还有 url(#n)、引号：正则停在里面那个 ) 上，外面的引号落了单，后面整张样式表都被当成一段字吞掉，
+// 样本里这一面后半截的规则全没了（收音机的三个频道、录音钮），重放不出用户看到的样子。
+// 改成逐字走：引号里的整段跳过，括号按层数配对。
+function stripCssUrls(text) {
+    let out = '';
+    let index = 0;
+    while (index < text.length) {
+        const char = text[index];
+        // 样式里本来的引号字符串（content:"url("）照原样抄过去，里面的东西不当 url 认
+        if (char === '"' || char === "'") {
+            let end = index + 1;
+            while (end < text.length && text[end] !== char) end += text[end] === '\\' ? 2 : 1;
+            out += text.slice(index, end + 1);
+            index = end + 1;
+            continue;
+        }
+        if ((char === 'u' || char === 'U') && /^url\(/i.test(text.slice(index, index + 4)) && !(index > 0 && /[\w-]/.test(text[index - 1]))) {
+            out += 'url()';
+            let cursor = index + 4, depth = 1, quote = '';
+            for (; cursor < text.length && depth > 0; cursor += 1) {
+                const inner = text[cursor];
+                if (inner === '\\') { cursor += 1; continue; }
+                if (quote) { if (inner === quote) quote = ''; continue; }
+                if (inner === '"' || inner === "'") quote = inner;
+                else if (inner === '(') depth += 1;
+                else if (inner === ')') depth -= 1;
+            }
+            index = cursor;
+            continue;
+        }
+        out += char;
+        index += 1;
+    }
+    return out;
+}
 function scrubCss(text, keys = new Map()) {
-    const source = scrubCssAddresses(String(text || '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\(\s*(['"]?)[^)]*\1\s*\)/gi, 'url()'));
+    const source = scrubCssAddresses(stripCssUrls(String(text || '').replace(/\/\*[\s\S]*?\*\//g, '')));
     let out = '';
     let depth = 0;
     let inValue = false; // 进了声明块、见过冒号、还没到分号
