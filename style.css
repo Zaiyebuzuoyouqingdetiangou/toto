@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.20.2');
+@import url('./settings-ui.css?rmv=3.21.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -2118,6 +2118,22 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
 [data-rm-gp-phase="sewing"] .rm-gp-sprite .rm-gp-frame-a{ animation:rm-gp-frame-a .36s steps(1,end) infinite; }
 [data-rm-gp-phase="sewing"] .rm-gp-sprite .rm-gp-frame-b{ animation:rm-gp-frame-b .36s steps(1,end) infinite; }
 
+.rabbit-mirror-generation-progress .rm-gp-rider[data-rm-gp-poke] svg.rm-gp-sprite{ cursor:pointer !important; touch-action:manipulation !important; -webkit-tap-highlight-color:transparent !important; }
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-frame-a,
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-frame-b,
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-shake{ animation:none !important; }
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-frame-a,
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-shake-a{ opacity:1 !important; }
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-frame-b,
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-shake-b{ opacity:0 !important; }
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-prep,
+.rm-gp-sprite[data-rm-gp-look] .rm-gp-mood{ display:none !important; }
+.rabbit-mirror-generation-progress .rm-gp-say{ position:absolute !important; top:2px !important; z-index:3 !important; display:inline-block !important; width:max-content !important; max-width:9em; box-sizing:border-box !important; padding:3px 9px !important; border:1px solid currentColor !important; background:var(--rm-gp-bg) !important; color:var(--rm-gp-text) !important; font-size:12px !important; line-height:1.4 !important; white-space:normal !important; cursor:pointer !important; touch-action:manipulation !important; animation:rm-err-say-in .18s ease-out both; }
+.rabbit-mirror-generation-progress[data-rm-gp-windowed] .rm-gp-say{ top:26px !important; }
+.rabbit-mirror-generation-progress .rm-gp-say[data-side="right"]{ left:calc(100% + 2px) !important; border-radius:10px 10px 10px 2px !important; }
+.rabbit-mirror-generation-progress .rm-gp-say[data-side="left"]{ right:calc(100% + 2px) !important; border-radius:10px 10px 2px 10px !important; }
+.rabbit-mirror-generation-progress .rm-gp-say[hidden]{ display:none !important; }
+
 .rm-gp-sprite .rm-gp-prep{ display:none; }
 [data-rm-gp-phase="preparing"] .rm-gp-sprite .rm-gp-prep,
 [data-rm-gp-phase="waiting"] .rm-gp-sprite .rm-gp-prep,
@@ -2777,6 +2793,10 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
 .rm-ts-panel .rm-ts-panel-error{font-size:12px;color:color-mix(in srgb,#d64541 78%,currentColor);}
 .rm-ts-panel .rm-ts-panel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .rm-ts-panel .rm-ts-panel-actions .menu_button{flex:1 1 auto;min-height:38px;margin:0;}
+
+.rm-ts-panel .rm-ts-panel-era{margin:12px 0 8px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);}
+.rm-ts-panel .rm-ts-panel-era-name{opacity:.7;margin:0 0 8px;}
+.rm-ts-panel .rm-ts-panel-era .rm-ts-panel-hint{margin:6px 0 0;}
 .rabbit-mirror-health-body .rm-health-top{display:grid;gap:8px;margin-bottom:6px;}
 .rabbit-mirror-health-body .rm-health-range{font-size:12px;opacity:.75;}
 .rabbit-mirror-health-body .rm-health-strip{display:flex;flex-wrap:wrap;gap:3px;}
