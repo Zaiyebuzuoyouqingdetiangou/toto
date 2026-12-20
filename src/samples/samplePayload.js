@@ -203,7 +203,8 @@ export function receiptSignature(receipt) {
 }
 
 /** 一张回执要发的内容：只挑下面这些字段，字都只留英文、数字和符号。 */
-const RECEIPT_KEYS = ['id', 'version', 'code', 'phase', 'model', 'stream', 'maxTokens', 'requestChars', 'faces', 'modes', 'dispatch', 'samplingMode', 'behaviorRuleMode', 'behaviorRuleSent', 'heat', 'transport', 'errorStatus', 'errorKind', 'errorText', 'ms', 'hits', 'at', 'firstAt', 'steps', 'page'];
+const RECEIPT_KEYS = ['id', 'version', 'code', 'phase', 'model', 'stream', 'maxTokens', 'requestChars', 'faces', 'modes', 'dispatch', 'samplingMode', 'behaviorRuleMode', 'behaviorRuleSent', 'heat', 'transport', 'errorStatus', 'errorKind', 'errorText', 'ms', 'hits', 'at', 'firstAt', 'steps', 'page', 'structure'];
+// 3.24.1 结构数字（3.8.7 起算出来、本机那张有）以前不在这张单子上，发出去时被丢掉，样本库里的回执一直只有「回了多少字」
 // 2.64.2 页面突然没了又回来（PAGE_RELOADED）的回执：没了之前页面上的几个数字（见 stepTrail.js），没有一个字的内容
 // 2.76.23 多几样数：回到前台多久（fgS）、读好的图整页／面里多少百万像素、画布几块多大、内嵌页面几个、网页字体下了几包
 // 2.77.1 再多两样：最后一步之后页面还活了多久（stepS）、这份聊天一共多少楼（chat；messages 只是页面上摆着的那几楼）
@@ -235,6 +236,7 @@ export function failurePayload(entry, { sentVersion = '' } = {}) {
         if (entry?.[key] === undefined) continue;
         if (key === 'modes') payload.modes = (Array.isArray(entry.modes) ? entry.modes : []).slice(0, 5).map(mode => ascii(mode, 12));
         else if (key === 'transport') payload.transport = Object.fromEntries(TRANSPORT_KEYS.filter(name => entry.transport?.[name] !== undefined).map(name => [name, onlyPlain(entry.transport[name])]));
+        else if (key === 'structure') payload.structure = ascii(entry.structure, 300);
         else if (key === 'page') payload.page = Object.fromEntries(PAGE_KEYS.filter(name => entry.page?.[name] !== undefined).map(name => [name, onlyPlain(entry.page[name])]));
         else payload[key] = onlyPlain(entry[key]);
     }
