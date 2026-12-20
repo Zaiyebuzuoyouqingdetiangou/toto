@@ -193,7 +193,10 @@ export function outputStructureFacts(text) {
         lastStyle > lastStyleEnd ? 'ends-inside-style' : '',
         /="[^"]*<\/?toto\b/i.test(raw) ? 'toto-tag-inside-attribute' : '',
         /<rm-think\b[^>]*>[^]*?<\/?(?:toto|details)\b[^]*?<\/rm-think>/i.test(raw) ? 'tag-inside-rm-think' : '',
-        last ? `last-tag ${last[0].slice(0, 24)}${/>/.test(raw.slice(last.index, last.index + 400)) ? '' : '(unclosed)'} then ${after} chars` : 'no-tags'];
+        last ? `last-tag ${last[0].slice(0, 24)}${/>/.test(raw.slice(last.index, last.index + 400)) ? '' : '(unclosed)'} then ${after} chars` : 'no-tags',
+        // 3.24.4 一个标签都没有的长回复（gemini 两次、九千多字）：分不清是把标签转义成了 &lt;toto&gt;、还是写成了一大段英文（想法漏进正文）、还是中文的纯文字。
+        // 记下转义的标签有几个、汉字占几成，下次回执里就看得出是哪一种。
+        `escaped ${(raw.match(/&lt;\/?[a-zA-Z]/g) || []).length}`, `cjk ${raw.length ? Math.round((raw.match(/[\u3400-\u9fff]/g) || []).length / raw.length * 100) : 0}%`];
     return facts.filter(Boolean).join(', ');
 }
 
