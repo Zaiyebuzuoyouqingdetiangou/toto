@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.27.3');
+@import url('./settings-ui.css?rmv=3.27.4');
 
 :root { --rm-style-ready: 1; }
 
@@ -1273,40 +1273,6 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     overflow: hidden;
     background: var(--rh-card, transparent);
     color: var(--rh-text, inherit);
-}
-
-#rabbit_mirror_theater_settings .rh-roles-stage {
-    position: relative;
-    width: 100%;
-    height: 168px;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--rh-primary, currentColor) 15%, var(--rh-card, transparent));
-    color: var(--rh-primary, inherit);
-}
-@supports (aspect-ratio: 1) {
-    #rabbit_mirror_theater_settings .rh-roles-stage { height: auto; max-height: 168px; aspect-ratio: 344 / 168; }
-}
-#rabbit_mirror_theater_settings .rh-roles-scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
-#rabbit_mirror_theater_settings .rh-roles-dots { fill: color-mix(in srgb, var(--rh-primary, currentColor) 30%, var(--rh-card, transparent)); }
-#rabbit_mirror_theater_settings .rh-roles-scene text { font-family: inherit; text-anchor: middle; stroke: none; }
-#rabbit_mirror_theater_settings .rh-roles-plate { font-size: 12px; font-weight: 700; letter-spacing: .04em; fill: #432e1d; }
-#rabbit_mirror_theater_settings .rh-roles-say { font-size: 20px; font-weight: 800; fill: var(--rh-primary, #3a2e33); }
-#rabbit_mirror_theater_settings .rh-roles-say.rh-two { font-size: 17px; }
-#rabbit_mirror_theater_settings .rh-pale .rh-roles-say { fill: color-mix(in srgb, var(--rh-primary, #3a2e33) 40%, #3a2e33); }
-#rabbit_mirror_theater_settings .rh-roles-scene .rh-roles-say.rh-none { fill: #a89d97; }
-#rabbit_mirror_theater_settings .rh-roles-a { fill: var(--rh-primary, #ce729c); }
-#rabbit_mirror_theater_settings .rh-roles-a-dark { fill: color-mix(in srgb, var(--rh-primary, #ce729c) 80%, #000); }
-#rabbit_mirror_theater_settings .rh-roles-a-light { fill: color-mix(in srgb, var(--rh-primary, #ce729c) 58%, #fff); }
-#rabbit_mirror_theater_settings .rh-roles-b { fill: var(--rh-secondary, #58a59e); }
-#rabbit_mirror_theater_settings .rh-roles-b-dark { fill: color-mix(in srgb, var(--rh-secondary, #58a59e) 80%, #000); }
-#rabbit_mirror_theater_settings .rh-roles-b-light { fill: color-mix(in srgb, var(--rh-secondary, #58a59e) 58%, #fff); }
-#rabbit_mirror_theater_settings .rh-roles-heart { transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes rh-roles-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-10px); } 70% { transform: translateY(-5px); } }
-@keyframes rh-roles-pop { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: none; } }
-#rabbit_mirror_theater_settings .rh-roles-rabbit.rh-go { animation: rh-roles-hop .36s steps(6, end) 1; }
-#rabbit_mirror_theater_settings .rh-roles-heart.rh-go { animation: rh-roles-pop .3s steps(5, end) 1; }
-@media (prefers-reduced-motion: reduce) {
-    #rabbit_mirror_theater_settings :is(.rh-roles-rabbit, .rh-roles-heart).rh-go { animation: none; }
 }
 #rabbit_mirror_theater_settings .rh-roles-form { padding: 16px 16px 14px; }
 #rabbit_mirror_theater_settings .rh-roles-line + .rh-roles-line { margin-top: 16px; }
