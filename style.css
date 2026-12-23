@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.26.10');
+@import url('./settings-ui.css?rmv=3.28.1');
 
 :root { --rm-style-ready: 1; }
 
@@ -1264,6 +1264,63 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
 #rabbit_mirror_theater_settings .rh-ui-card-sec > h3,
 #rabbit_mirror_theater_settings .rh-ui-card-sec .rh-cast-text,
 #rabbit_mirror_theater_settings .rh-ui-entries > .rh-ui-entry strong { color: var(--rh-img-ink); }
+
+#rabbit_mirror_theater_settings .rh-roles {
+    --rh-roles-soft: color-mix(in srgb, var(--rh-text, currentColor) 6%, var(--rh-card, transparent));
+    min-width: 0;
+    border: 1px solid var(--rh-border, color-mix(in srgb, currentColor 16%, transparent));
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--rh-card, transparent);
+    color: var(--rh-text, inherit);
+}
+#rabbit_mirror_theater_settings .rh-roles-form { padding: 16px 16px 14px; }
+#rabbit_mirror_theater_settings .rh-roles-line + .rh-roles-line { margin-top: 16px; }
+#rabbit_mirror_theater_settings .rh-roles-label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 7px; }
+#rabbit_mirror_theater_settings .rh-roles-label b { flex: none; font-size: 15px; font-weight: 700; color: var(--rh-text, inherit); }
+#rabbit_mirror_theater_settings .rh-roles-label small { min-width: 0; margin: 0; font-size: 12px; text-align: right; color: var(--rh-muted, inherit); }
+#rabbit_mirror_theater_settings .rh-roles-pick { display: flex; padding: 4px; border-radius: 14px; background: var(--rh-roles-soft); }
+#rabbit_mirror_theater_settings .rh-roles-pick button {
+    all: unset;
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 16px;
+    color: var(--rh-text, inherit);
+    cursor: pointer;
+}
+#rabbit_mirror_theater_settings .rh-roles-pick button[aria-pressed="true"] {
+    background: var(--rh-card, transparent);
+    color: var(--rh-primary, inherit);
+    box-shadow: 0 0 0 1.5px var(--rh-primary, currentColor);
+}
+#rabbit_mirror_theater_settings .rh-roles textarea.rh-roles-note {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    margin: 0;
+    padding: 13px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--rh-roles-soft);
+    box-shadow: none;
+    color: var(--rh-text, inherit);
+    font: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    resize: none;
+    overflow: hidden;
+}
+#rabbit_mirror_theater_settings .rh-roles-note::placeholder { color: var(--rh-muted, inherit); opacity: .85; }
+#rabbit_mirror_theater_settings .rh-roles button:disabled { opacity: .38; cursor: default; }
+#rabbit_mirror_theater_settings .rh-roles :is(button, textarea):focus-visible { outline: 2px solid var(--rh-primary, currentColor); outline-offset: 2px; }
+#rabbit_mirror_theater_settings .rh-roles-status { margin: 10px 4px 0; font-size: 12.5px; line-height: 1.6; color: var(--rh-muted, inherit); }
 
 [data-rabbit-mirror-tool-entry-host] {
   all: initial !important;
