@@ -194,6 +194,8 @@ function nextKeyCode(keys) {
 function maskKeys(value, keys) {
     return String(value || '').split(/([\s,，、]+)/).map(token => {
         if (!token || /^[\s,，、]+$/.test(token)) return token;
+        // 显示条件里的连接号（!甲 && !乙）：不是键，照留，重放时才看得出是这种写法（showWordJoiners.js）
+        if (token === '&&' || token === '||') return token;
         const negated = token.startsWith('!');
         const key = negated ? token.slice(1) : token;
         if (PLAIN_KEY.test(token)) return token;
