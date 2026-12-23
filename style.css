@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.28.1');
+@import url('./settings-ui.css?rmv=3.28.7');
 
 :root { --rm-style-ready: 1; }
 
@@ -1318,6 +1318,9 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     overflow: hidden;
 }
 #rabbit_mirror_theater_settings .rh-roles-note::placeholder { color: var(--rh-muted, inherit); opacity: .85; }
+
+#rabbit_mirror_theater_settings .rh-roles textarea.rh-roles-note:disabled { opacity: 1 !important; cursor: default; color: color-mix(in srgb, var(--rh-text, currentColor) 38%, transparent); }
+#rabbit_mirror_theater_settings#rabbit_mirror_theater_settings .rh-roles-note:disabled::placeholder { opacity: .5 !important; }
 #rabbit_mirror_theater_settings .rh-roles button:disabled { opacity: .38; cursor: default; }
 #rabbit_mirror_theater_settings .rh-roles :is(button, textarea):focus-visible { outline: 2px solid var(--rh-primary, currentColor); outline-offset: 2px; }
 #rabbit_mirror_theater_settings .rh-roles-status { margin: 10px 4px 0; font-size: 12.5px; line-height: 1.6; color: var(--rh-muted, inherit); }
@@ -2328,6 +2331,8 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
 .rabbit-mirror-small-art{ display:flex !important; justify-content:center !important; margin:4px 0 8px !important; pointer-events:none !important; filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) !important; }
 .rabbit-mirror-small-art svg.rm-gp-scene{ display:block !important; width:84px !important; max-width:none !important; height:60px !important; margin:0 !important; overflow:visible !important; image-rendering:pixelated !important; position:static !important; }
 .rabbit-mirror-small-art-album{ margin-top:24px !important; }
+
+.rabbit-mirror-external-shell[data-rm-state="manual"] .rabbit-mirror-small-art-manual svg.rm-gp-scene{ pointer-events:auto !important; cursor:pointer !important; touch-action:manipulation !important; -webkit-tap-highlight-color:transparent !important; }
 .rabbit-mirror-history-wait{ margin:0 !important; text-align:center !important; opacity:.72 !important; }
 
 .rabbit-mirror-maintenance-art{ display:flex !important; justify-content:center !important; margin:4px 0 6px !important; pointer-events:none !important; filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) !important; }
@@ -3025,6 +3030,8 @@ body.documentstyle #chat .mes [data-rabbit-mirror-independent-inline-anchor="tru
   gap:8px !important;
   margin-top:12px !important;
 }
+
+.rabbit-mirror-external-manual-action,
 .rabbit-mirror-external-error-action{
   display:inline-flex !important;
   align-items:center !important;
@@ -3044,9 +3051,21 @@ body.documentstyle #chat .mes [data-rabbit-mirror-independent-inline-anchor="tru
   cursor:pointer !important;
   -webkit-tap-highlight-color:transparent !important;
 }
+.rabbit-mirror-external-manual-action:active,
 .rabbit-mirror-external-error-action:active{
   transform:translateY(1px) !important;
 }
+
+.rabbit-mirror-external-manual-action{
+  display:flex !important;
+  width:max-content !important;
+  max-width:100% !important;
+  min-height:40px !important;
+  margin:10px auto 2px !important;
+  padding:8px 20px !important;
+  font-size:13px !important;
+}
+.rabbit-mirror-external-manual-action:disabled{ opacity:.55 !important; cursor:default !important; }
 
 #chat .rabbit-mirror-external-shell[data-rm-source][data-rm-placement="external"]{
   background:transparent !important;
@@ -3152,7 +3171,7 @@ details + [data-rm-face-swipe-position="bottom"][data-rm-pager-tone="dark"] .rab
   border-color:var(--rm-shell-border) !important;
 }
 #chat .rabbit-mirror-external-shell > details.rabbit-mirror-external-placeholder[data-rm-placeholder-theme] .rabbit-mirror-external-manual-action{
-  background:var(--rm-shell-bg) !important;
+  background:color-mix(in srgb, var(--rm-shell-bg) 88%, var(--rm-shell-text) 12%) !important;
   color:var(--rm-shell-text) !important;
   border:1px solid var(--rm-shell-border) !important;
 }
@@ -4399,15 +4418,6 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
   .rabbit-mirror-face-favorite-star:not(#rm-shield-a):not(#rm-shield-b):not(#rm-shield-c):hover{ background:color-mix(in srgb, currentColor 10%, transparent) !important; }
 }
 
-#chat svg.rm-gp-sprite,
-#chat svg.rm-gp-scene{ pointer-events:auto !important; cursor:pointer !important; }
-
-#chat [data-rm-draw-frame] .rabbit-mirror-draw-wait-art,
-#chat [data-rm-draw-frame] svg.rm-gp-sprite,
-#chat [data-rm-draw-frame] svg.rm-gp-scene{ pointer-events:inherit !important; }
-#chat summary svg.rm-gp-sprite,
-#chat summary svg.rm-gp-scene,
-#chat .rabbit-mirror-external-error-art svg{ cursor:inherit !important; }
 #rabbit-mirror-outfit-gallery{
   position:fixed !important; top:0 !important; left:0 !important; right:auto !important; bottom:auto !important; z-index:2147483002 !important;
   display:flex !important; flex-direction:column !important;
