@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.28.7');
+@import url('./settings-ui.css?rmv=3.30.1');
 
 :root { --rm-style-ready: 1; }
 
@@ -906,6 +906,7 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     cursor: pointer;
 }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-row > .rh-img-text { flex: 1; }
+#rabbit_mirror_theater_settings .rh-ui-entry-switch > input.rh-img-switch,
 #rabbit_mirror_theater_settings #rh_image_settings input.rh-img-switch {
     -webkit-appearance: none;
     appearance: none;
@@ -921,6 +922,7 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     cursor: pointer;
     transition: background-color .15s;
 }
+#rabbit_mirror_theater_settings .rh-ui-entry-switch > input.rh-img-switch::after,
 #rabbit_mirror_theater_settings #rh_image_settings input.rh-img-switch::after {
     content: "";
     position: absolute;
@@ -933,8 +935,17 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
     transition: transform .15s;
 }
+#rabbit_mirror_theater_settings .rh-ui-entry-switch > input.rh-img-switch:checked,
 #rabbit_mirror_theater_settings #rh_image_settings input.rh-img-switch:checked { background: var(--rh-primary, currentColor); }
+#rabbit_mirror_theater_settings .rh-ui-entry-switch > input.rh-img-switch:checked::after,
 #rabbit_mirror_theater_settings #rh_image_settings input.rh-img-switch:checked::after { transform: translateX(20px); }
+
+#rabbit_mirror_theater_settings label.rh-ui-entry.rh-ui-entry-switch { box-sizing: border-box; margin: 0; cursor: pointer; font-weight: 400; }
+#rabbit_mirror_theater_settings .rh-ui-entry-switch strong { font-weight: 700; }
+#rabbit_mirror_theater_settings .rh-ui-inline-section[data-rh-inline-route="early"] { padding: 0; border: 0; background: none; }
+#rabbit_mirror_theater_settings .rh-ui-entry[aria-expanded="true"] > b { transform: rotate(90deg); }
+#rabbit_mirror_theater_settings .rh-ui-entry-body { margin: 8px 0 0; padding: 4px 16px 12px; border: 1px solid var(--rh-border, color-mix(in srgb, currentColor 15%, transparent)); border-radius: 16px; background: var(--rh-card, transparent); }
+#rabbit_mirror_theater_settings .rh-ui-entry-body[hidden] { display: none; }
 
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-field { margin-top: 16px; min-width: 0; }
 
