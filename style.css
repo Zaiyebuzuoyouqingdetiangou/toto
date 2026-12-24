@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.31.0');
+@import url('./settings-ui.css?rmv=3.31.1');
 
 :root { --rm-style-ready: 1; }
 
@@ -1137,6 +1137,16 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-edit[hidden],
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-edit [hidden] { display: none; }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-edit > .rh-img-note { margin: 0; }
+
+#rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-edit > textarea.text_pole {
+    display: block;
+    width: 100%;
+    resize: none;
+    overflow: hidden;
+    font: inherit;
+    line-height: 1.5;
+}
+#rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-edit > textarea.text_pole:focus-visible { outline: 3px solid var(--rh-primary, currentColor); outline-offset: 2px; }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 2px; min-width: 0; }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-kept-acts .rh-img-btn:disabled { opacity: .5; cursor: default; }
 
