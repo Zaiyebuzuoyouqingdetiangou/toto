@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.35.13');
+@import url('./settings-ui.css?rmv=3.36.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -2787,9 +2787,9 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-placement="external"][data-rm-external-anchor="message"],
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-placement="external"][data-rm-external-anchor="body"][data-rm-independent-external-compact-shell="true"],
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-placement="external"][data-rm-external-anchor="message"][data-rm-independent-external-compact-shell="true"]{
-  width:100% !important;
-  max-width:100% !important;
-  margin-left:0 !important;
+  width:calc(100% - var(--rm-text-left, 0px) - var(--rm-text-right, 0px)) !important;
+  max-width:none !important;
+  margin-left:var(--rm-text-left, 0px) !important;
   margin-right:auto !important;
 }
 @media (min-width:900px){

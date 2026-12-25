@@ -265,3 +265,9 @@
 #rabbit_mirror_theater_settings .rh-trouble-title{margin:0 0 6px;font-size:15px;}
 #rabbit_mirror_theater_settings .rh-trouble-say p{margin:4px 0;font-size:13px;line-height:1.7;}
 #rabbit_mirror_theater_settings .rh-trouble-report,#rabbit_mirror_theater_settings .rh-crash-check-result{margin:6px 0 8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:12px;line-height:1.6;font-family:inherit;border-radius:8px;background:color-mix(in srgb,currentColor 6%,transparent);max-width:100%;box-sizing:border-box;}
+
+#rabbit_mirror_theater_settings .rh-ui-place-choice{align-items:center;}
+#rabbit_mirror_theater_settings .rh-ui-place-choice input{margin-top:0;}
+#rabbit_mirror_theater_settings .rh-ui-place-choice>span{flex:1 1 auto;min-width:0;}
+#rabbit_mirror_theater_settings .rh-ui-place-sketch{flex:0 0 auto;display:block;margin:-4px -2px -4px 0;}
+#rabbit_mirror_theater_settings .rh-ui-place-fixed{margin:0;padding:14px 16px;border:1px solid var(--rh-border);border-radius:16px;background:var(--rh-card);color:var(--rh-text);font-size:13px;line-height:1.75;}
