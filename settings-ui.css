@@ -125,6 +125,8 @@
 #rabbit_mirror_theater_settings .rh-ui-custom-grid label{display:grid;grid-template-columns:1fr 48px 80px;gap:10px;align-items:center;}
 #rabbit_mirror_theater_settings .rh-ui-search-results{display:flex;flex-direction:column;gap:12px;}
 #rabbit_mirror_theater_settings :focus-visible{outline:2px solid var(--rh-primary);outline-offset:3px;}
+
+#rabbit_mirror_theater_settings:not([data-rh-keys]) button:focus-visible{outline:none;}
 #rabbit_mirror_theater_settings .rh-ui-page-body #rh_independent_api_fields>div:empty{display:none;}
 @media(max-width:480px){#rabbit_mirror_theater_settings .rh-ui-main{padding:17px 16px 22px;}#rabbit_mirror_theater_settings .rh-ui-head{padding:13px 16px;}#rabbit_mirror_theater_settings .rabbit-mirror-exclusion-grid{grid-template-columns:1fr;}#rabbit_mirror_theater_settings .rh-ui-page-body .flex-container{max-width:100%;}}
 
