@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.38.0');
+@import url('./settings-ui.css?rmv=3.39.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -1202,6 +1202,8 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     color: var(--rh-muted, inherit);
     white-space: nowrap;
 }
+
+#rabbit_mirror_theater_settings [data-rh-route="longTextPreset"] > .rh-ui-entry-state { max-width: 34%; overflow: hidden; text-overflow: ellipsis; }
 #rabbit_mirror_theater_settings .rh-ui-entry > .rh-ui-entry-state.rh-on { color: var(--rh-primary, inherit); }
 #rabbit_mirror_theater_settings .rh-wl {
     --rh-img-ink: color-mix(in srgb, var(--rh-text, currentColor) 82%, var(--rh-card, transparent));
