@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.37.1');
+@import url('./settings-ui.css?rmv=3.38.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -1071,6 +1071,10 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-shot .rh-img-tile { padding: 8px 3px 7px; border-radius: 14px; }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-shot .rh-img-tile svg { width: 100%; max-width: 48px; height: auto; margin-bottom: 5px; border-radius: 9px; }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-shot-mode { margin-top: 10px; }
+
+#rabbit_mirror_theater_settings #rh_image_settings .rh-img-mix { display: flex; gap: 8px; margin-top: 10px; }
+#rabbit_mirror_theater_settings #rh_image_settings .rh-img-mix-cell { display: block; box-sizing: border-box; width: 52px; padding: 4px; border-radius: 12px; background: var(--rh-img-field); }
+#rabbit_mirror_theater_settings #rh_image_settings .rh-img-mix-cell svg { display: block; width: 100%; height: auto; border-radius: 8px; }
 
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-px-cat-rim { fill: #3a2e33; fill: color-mix(in srgb, var(--rh-text, #3a2e33) 70%, #4a4553); }
 #rabbit_mirror_theater_settings #rh_image_settings .rh-img-px-cat { fill: #4a4553; }
