@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.43.1');
+@import url('./settings-ui.css?rmv=3.43.2');
 
 :root { --rm-style-ready: 1; }
 
@@ -3432,6 +3432,8 @@ html[data-rabbit-mirror-source-note="hidden"] [data-rabbit-mirror-reference-note
   background:none !important; box-shadow:none !important; pointer-events:none !important;
   animation:none !important; transition:none !important;
 }
+
+#tt-embedded-runtime-iframe-parking-lot > iframe { display: none !important; }
 
 #chat .mes:has(> [data-rabbit-mirror-external-shell="true"]){
   flex-wrap:wrap !important;
