@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.56.0');
+@import url('./settings-ui.css?rmv=3.57.2');
 
 :root { --rm-style-ready: 1; }
 
@@ -4040,10 +4040,30 @@ dialog.rabbit-mirror-top-layer-modal #rh_advanced_menu {
   color:var(--SmartThemeBodyColor, currentColor) !important; font:inherit !important; font-size:13px !important; line-height:1 !important;
   opacity:.78 !important; cursor:pointer !important; touch-action:manipulation !important; -webkit-tap-highlight-color:transparent !important;
 }
+.rabbit-mirror-bottom-collapse-main{ display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:6px !important; }
+
+.rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"][data-rm-unopened]{
+  display:grid !important; grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr) !important; column-gap:12px !important; opacity:1 !important;
+}
+.rabbit-mirror-bottom-collapse[data-rm-unopened] > .rabbit-mirror-bottom-collapse-main{ opacity:.78 !important; }
+.rabbit-mirror-unopened{
+  justify-self:start !important; display:inline-flex !important; align-items:center !important; gap:7px !important;
+  min-height:28px !important; opacity:.92 !important; white-space:nowrap !important; line-height:1 !important;
+}
+.rabbit-mirror-unopened::before{
+  content:"" !important; flex:0 0 auto !important; width:7px !important; height:7px !important; border-radius:50% !important;
+  background:var(--SmartThemeQuoteColor, #d9403a) !important;
+}
 .rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"][hidden]{display:none !important;}
 
 details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + .rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"],
 details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + [data-rm-face-swipe-host][data-rm-face-swipe-position="bottom"] + .rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"]{display:none !important;}
+
+details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + .rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"][data-rm-unopened]:not([hidden]),
+details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + [data-rm-face-swipe-host][data-rm-face-swipe-position="bottom"] + .rabbit-mirror-bottom-collapse[data-rm-face-swipe-position="collapse"][data-rm-unopened]:not([hidden]){display:grid !important;}
+details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + .rabbit-mirror-bottom-collapse > .rabbit-mirror-bottom-collapse-main,
+details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + [data-rm-face-swipe-host][data-rm-face-swipe-position="bottom"] + .rabbit-mirror-bottom-collapse > .rabbit-mirror-bottom-collapse-main,
+.rabbit-mirror-bottom-collapse[data-rm-collapse-yield="true"] > .rabbit-mirror-bottom-collapse-main{display:none !important;}
 
 :is(toto, details[data-rabbit-mirror-css-scope], details[data-rabbit-mirror-external-details]) :is(.details-collapse-btn,[data-collapse-btn]){cursor:pointer;}
 
