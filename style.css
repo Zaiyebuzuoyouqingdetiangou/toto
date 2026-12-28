@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.57.5');
+@import url('./settings-ui.css?rmv=3.57.6');
 
 :root { --rm-style-ready: 1; }
 
@@ -5392,7 +5392,7 @@ details[data-rm-capture] [data-rm-capture-cut] {
   [data-rm-plot-panel], [data-rm-theater-snapshot], [data-rm-theater-favorite-card], #rabbit-mirror-outfit-gallery,
   [data-rm-update-sheet], [data-rm-update-guide], [data-rm-ready-chip], [data-rm-milestone-card], [data-rm-startup-notice-stack], #rabbit-mirror-rabbit-say,
   #rabbit-mirror-sample-upload-ask, #rabbit-mirror-sample-box-full, #rabbit-mirror-repair-notice, [data-rabbit-mirror-unsaved-list]){
-  --shadowWidth:0 !important; --SmartThemeShadowColor:transparent !important;
+  --shadowWidth:0 !important; --SmartThemeShadowColor:transparent !important; -webkit-tap-highlight-color:transparent;
 }
 
 :where(#rabbit_mirror_theater_settings, #rh_advanced_modal, #rh_world_info_prompt_modal, #rh_independent_tag_filter_modal, #rh_external_worldbook_import_modal,
