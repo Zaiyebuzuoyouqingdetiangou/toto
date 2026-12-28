@@ -56,7 +56,7 @@ $(window).on('pagehide', () => link.disconnect());
 - `title`：标题。
 - `paragraphs`：每一段的字，先后照书里的。
 - `text`：整篇，段和段之间隔一个换行。
-- `reply`：模型照 `ask` 写回来的那一段，原样给。没写 `ask`、没写成、以前写的文章、跟随正文的，都是空的。
+- `reply`：模型照 `ask` 写回来的那一段。模型用 `<p>`、`<br>` 隔开的行换成了换行（`ask` 里自己写着这些标签的不换），别的原样给。没写 `ask`、没写成、以前写的文章、跟随正文的，都是空的。
 - `find(几个字)`：这几个字在第几段，从 0 数；找不到是 -1。标点、空格不一样也认得。
 - `hang(第几段, { text, title, open })`：在这一段后面挂一个小标记。`text` 是标记上的字，最多 12 个；`title` 是点开以后上面的标题；`open(box, { close })` 在点开时叫，往 `box` 里放自己的内容，能用 async。不写 `open` 就只是一个标记，点不开。返回 `{ set({ text, title }), remove() }`；第几段是 -1 时什么都不挂，返回 null。
 - `clear()`：拿掉自己在这一篇挂的全部。
@@ -78,8 +78,8 @@ $(window).on('pagehide', () => link.disconnect());
 - `getChatMessages`、`getLastMessageId`、`retrieveDisplayedMessage`，在 `window.parent.document` 或 `$` 里找 `#chat`、`.mes`、`.mes_text`。
 - `injectPrompts` 加的要求会接进写长文本的那一次请求，模型写回来的在这一楼原文的最后。
 - 聊天变量、消息变量，跟着这一篇存。
-- `generate`、`generateRaw` 要用户允许，同一篇问过的会记住。
+- `generate`、`generateRaw`，还有用 `fetch`、`XMLHttpRequest`、`$.ajax` 发出去的请求，要用户允许。同一篇问过的会记住，再打开直接给上次的回话；用户点了写着「重新」「换一批」「刷新」这种字的钮，才真的再问一遍。
 
 靠预设、世界书里的条目让模型写那一段的，这里读不到那一条：改用 `injectPrompts` 加，或者照上面接。
 
-不会做的：改聊天记录和正文，改世界书、预设、酒馆的设置。用到 `window.top` 的地方，写成 `window.parent`。
+不会做的：改聊天记录和正文，改世界书、预设、酒馆的设置，发消息、换下一条回复、刷新网页。用到 `window.top` 的地方，写成 `window.parent`。
