@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.71.0');
+@import url('./settings-ui.css?rmv=3.72.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -2882,6 +2882,29 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
   overflow:hidden !important;
   text-overflow:ellipsis !important;
 }
+
+.rabbit-mirror-generation-progress .rm-gp-read{
+  flex:0 0 auto !important;
+  margin:0 0 0 auto !important;
+  padding:4px 0 4px 10px !important;
+  border:0 !important;
+  background:none !important;
+  color:var(--rm-gp-ink) !important;
+  font:inherit !important;
+  font-weight:700 !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+  cursor:pointer !important;
+  text-decoration:underline !important;
+  text-underline-offset:3px !important;
+  min-height:0 !important;
+  width:auto !important;
+  box-shadow:none !important;
+}
+
+[data-rm-live-book-host]{ display:block !important; margin:8px 0 0 !important; }
+[data-rm-live-book-host] > details{ display:block !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; }
+[data-rm-live-book-host] > details > summary{ display:none !important; }
 .rabbit-mirror-generation-progress .rm-gp-line[data-state="done"] .rm-gp-text{ opacity:.8 !important; }
 .rabbit-mirror-generation-progress .rm-gp-line[data-state="active"] .rm-gp-text{ font-weight:600 !important; }
 .rabbit-mirror-generation-progress .rm-gp-line[data-state="active"] .rm-gp-mark{ animation:rm-gp-pulse 1s steps(1,end) infinite; }
