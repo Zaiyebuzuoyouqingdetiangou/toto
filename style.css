@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=3.62.0');
+@import url('./settings-ui.css?rmv=3.63.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -4344,6 +4344,8 @@ details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + [data-rm-face-sw
 }
 [data-rm-ready-chip][data-rm-dark="true"]{ background:#2a2e38 !important; border-color:#4a5160 !important; color:#eceef2 !important; box-shadow:0 6px 18px rgba(0,0,0,.5) !important; }
 [data-rm-ready-chip][data-rm-leaving="true"]{ animation:rm-ready-chip-out .2s ease-in both !important; }
+
+[data-rm-ready-chip][data-rm-twice-hint]{ pointer-events:none !important; cursor:default !important; padding-right:18px !important; }
 [data-rm-ready-chip] .rm-ready-chip-icon{ flex:0 0 auto !important; display:grid !important; place-items:center !important; width:26px !important; height:26px !important; border-radius:50% !important; background:#fbe7ec !important; }
 [data-rm-ready-chip][data-rm-dark="true"] .rm-ready-chip-icon{ background:#3a4050 !important; }
 [data-rm-ready-chip][data-rm-failed] .rm-ready-chip-icon{ background:#fde3df !important; }
