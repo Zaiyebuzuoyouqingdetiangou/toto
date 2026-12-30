@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.0.3');
+@import url('./settings-ui.css?rmv=4.3.1');
 
 :root { --rm-style-ready: 1; }
 
@@ -3292,6 +3292,17 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
     width:100% !important;
     max-width:none !important;
   }
+}
+
+#chat > .mes[data-tt-chat-end],
+#chat > .rabbit-mirror-external-shell{
+  flex-shrink:0 !important;
+}
+#chat .mes[data-rm-floor-grow="true"],
+#chat .mes [data-rm-floor-grow="true"]{
+  height:auto !important;
+  max-height:none !important;
+  flex-shrink:0 !important;
 }
 
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-placement="external"][data-rm-external-anchor="body"],
