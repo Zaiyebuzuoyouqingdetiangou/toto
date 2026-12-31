@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.6.3');
+@import url('./settings-ui.css?rmv=4.11.5');
 
 :root { --rm-style-ready: 1; }
 
@@ -931,7 +931,7 @@ details[data-rm-face-removed="true"][data-rm-face-removed][data-rm-face-removed]
     box-shadow: none !important;
     filter: none !important;
     transform: none !important;
-    opacity: 1;
+    opacity: 1 !important;
     cursor: pointer;
     transition: background-color .15s;
 }
