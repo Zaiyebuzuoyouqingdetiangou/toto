@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.15.2');
+@import url('./settings-ui.css?rmv=4.15.3');
 
 :root { --rm-style-ready: 1; }
 
@@ -4407,7 +4407,13 @@ dialog.rabbit-mirror-top-layer-modal #rh_advanced_menu {
 .rabbit-mirror-wish-seat:not([data-rm-wish-open]) > p{ height:22px !important; margin-bottom:7px !important; padding:0 9px !important; border-radius:11px !important; }
 .rabbit-mirror-wish-seat:not([data-rm-wish-open]) > p::before{ left:-4.5px; bottom:5px; width:7px; height:7px; }
 .rabbit-mirror-wish-seat:not([data-rm-wish-open]) > p::after{ content:""; position:absolute; inset:-11px -14px -9px -12px; }
-.rabbit-mirror-wish-seat:not([data-rm-wish-open]) > p > span{ display:none !important; }
+.rabbit-mirror-wish-seat > p > span{ display:none !important; }
+.rabbit-mirror-wish-seat[data-rm-wish-open="say"] > p > [data-rm-wish-part="say"], .rabbit-mirror-wish-seat[data-rm-wish-open="why"] > p > [data-rm-wish-part="why"]{ display:block !important; }
+
+.rabbit-mirror-wish-seat[data-rm-wish-open="why"] > p{ padding:7px 13px 9px !important; border-radius:18px !important; font-size:13px !important; line-height:1.65 !important; }
+.rabbit-mirror-wish-seat[data-rm-wish-open="why"] > p::before, .rabbit-mirror-wish-seat[data-rm-wish-open="why"] > p::after{ content:""; position:absolute; inset:auto; box-sizing:border-box; transform:none; border:1.5px solid var(--rm-wish-line); border-radius:50%; background:var(--rm-wish-fill); }
+.rabbit-mirror-wish-seat[data-rm-wish-open="why"] > p::before{ left:-6px; bottom:3px; width:9px; height:9px; }
+.rabbit-mirror-wish-seat[data-rm-wish-open="why"] > p::after{ left:-12px; bottom:-3px; width:5px; height:5px; }
 .rabbit-mirror-wish-seat:not([data-rm-wish-open]) > p > i{ display:flex !important; align-items:center !important; gap:4px !important; height:100% !important; }
 .rabbit-mirror-wish-seat > p > i > i{ display:block !important; width:4px !important; height:4px !important; border-radius:50% !important; background:currentColor !important; opacity:.75; }
 .rabbit-mirror-wish-seat > p b{ font-weight:700 !important; color:inherit !important; color:color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 50%, currentColor) !important; }
