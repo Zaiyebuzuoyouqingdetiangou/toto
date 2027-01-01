@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.14.2');
+@import url('./settings-ui.css?rmv=4.15.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -3303,6 +3303,45 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
   height:auto !important;
   max-height:none !important;
   flex-shrink:0 !important;
+}
+
+#chat#chat .rabbit-mirror-external-shell[data-rm-face-wide]{
+  --rm-wide-base:100%;
+  --rm-wide-start:0px;
+  width:calc(var(--rm-wide-base) + var(--rm-wide-left, 0px) + var(--rm-wide-right, 0px)) !important;
+  max-width:none !important;
+  margin-left:calc(var(--rm-wide-start) - var(--rm-wide-left, 0px)) !important;
+  margin-right:auto !important;
+}
+#chat#chat .rabbit-mirror-external-shell[data-rm-face-wide][data-rm-source="independent"]{
+  --rm-wide-base:var(--rm-external-lane-width, 84vw);
+  --rm-wide-start:var(--rm-external-lane-left, calc((100% - 84vw) / 2));
+}
+#chat#chat .rabbit-mirror-external-shell[data-rm-face-wide][data-rm-source="independent"]:is([data-rm-external-anchor="body"],[data-rm-external-anchor="message"]){
+  --rm-wide-base:calc(100% - var(--rm-text-left, 0px) - var(--rm-text-right, 0px));
+  --rm-wide-start:var(--rm-text-left, 0px);
+}
+
+#chat#chat [data-rm-wide-top]{ margin-top:var(--rm-wide-top) !important; }
+#chat#chat [data-rm-wide-bottom]{ margin-bottom:var(--rm-wide-bottom) !important; }
+
+#chat#chat .mes_text[data-rm-face-wide] toto[data-rabbit-mirror="true"] > details{
+  width:calc(100% + var(--rm-wide-left, 0px) + var(--rm-wide-right, 0px)) !important;
+  max-width:none !important;
+  margin-left:calc(0px - var(--rm-wide-left, 0px)) !important;
+  margin-right:0 !important;
+}
+
+#chat#chat [data-rm-wide-open]{
+  overflow-x:visible !important;
+  overflow-y:clip !important;
+  min-width:0 !important;
+  contain:none !important;
+  content-visibility:visible !important;
+}
+#chat#chat [data-rm-wide-open="block"]{ display:flow-root !important; }
+@supports not (overflow:clip){
+  #chat#chat [data-rm-wide-open]{ overflow:visible !important; }
 }
 
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-placement="external"][data-rm-external-anchor="body"],
