@@ -8,7 +8,7 @@ const CONTENT_ATTRS = new Set(['alt', 'title', 'aria-label', 'aria-description',
 // data-rm-hatch（2.32.0 模型另想的题材和形式名）同样。
 // 复查（2.5.2）：面上盖的抽签记录 data-rm-face-recipe（开了每面抽签规则时里面有聊天文件名）、归属标记 data-rm-owner-*、
 // 标题标签 data-rm-title-label 也整个只留长度。3.58.0 长文本的封面 data-rm-cover 里有书名和小字，同样。3.60.0 给脚本写的那几段 data-rm-script-notes 里是跟着故事写的话，同样。
-const CONTENT_ATTR_RE = /^(?:data-rm-vs|data-rm-self(?:-think)?$|data-rm-hatch$|data-rm-face-recipe$|data-rm-owner-|data-rm-title-label$|data-rm-cover$|data-rm-script-notes$|data-rm-draw-|data-rm-image|data-rabbit-mirror-(?:external-owner|owner-|labeled-checked-last|generic-probe)|data-rm-key$|data-rm-avatar)/;
+const CONTENT_ATTR_RE = /^(?:data-rm-vs|data-rm-self(?:-think)?$|data-rm-hatch$|data-rm-wish(?:-why|-say)?$|data-rm-face-recipe$|data-rm-owner-|data-rm-title-label$|data-rm-cover$|data-rm-script-notes$|data-rm-draw-|data-rm-image|data-rabbit-mirror-(?:external-owner|owner-|labeled-checked-last|generic-probe)|data-rm-key$|data-rm-avatar)/;
 const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'cite', 'data', 'xlink:href']);
 // 插件自己挂在镜面里的工具（维修兔、反馈猫、工具栏、诊断面板）不是写法的一部分，骨架里去掉。
 const TOOL_UI = '[data-rabbit-mirror-tool-entry-host], [data-rabbit-mirror-interaction-diagnostic], .rabbit-mirror-maintenance-menu, [data-rm-face-swipe-host], [data-rabbit-mirror-maintenance-rabbit], [data-rabbit-mirror-feedback-cat], [data-rm-image-region], [data-rm-image-portal], [data-rm-answer-hint]';

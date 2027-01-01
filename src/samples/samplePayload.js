@@ -196,6 +196,9 @@ export function outputStructureFacts(text) {
         last ? `last-tag ${last[0].slice(0, 24)}${/>/.test(raw.slice(last.index, last.index + 400)) ? '' : '(unclosed)'} then ${after} chars` : 'no-tags',
         // 3.24.4 一个标签都没有的长回复（gemini 两次、九千多字）：分不清是把标签转义成了 &lt;toto&gt;、还是写成了一大段英文（想法漏进正文）、还是中文的纯文字。
         // 记下转义的标签有几个、汉字占几成，下次回执里就看得出是哪一种。
+        // 4.15.5 没套外壳、样式标签一个都没有的（样本 fp215fu）：看不出它到底写没写样式（一条都没写的本来就不挂）、代码块里从哪个标签写起。
+        // 记下写了行内样式的标签几个、最后一道代码块里第一个标签是什么。
+        /<(?:toto|details|style)\b/i.test(raw) ? '' : `styled ${(raw.match(/<[a-zA-Z][^<>]*\sstyle\s*=/g) || []).length}, fence-tag ${/```[^`]*?<([a-zA-Z][a-zA-Z0-9-]{0,15})[^`]*(?:```\s*)?$/.exec(raw)?.[1] || 'none'}`,
         `escaped ${(raw.match(/&lt;\/?[a-zA-Z]/g) || []).length}`, `cjk ${raw.length ? Math.round((raw.match(/[\u3400-\u9fff]/g) || []).length / raw.length * 100) : 0}%`];
     return facts.filter(Boolean).join(', ');
 }
