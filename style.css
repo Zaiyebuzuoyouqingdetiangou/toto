@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.11.7');
+@import url('./settings-ui.css?rmv=4.12.0');
 
 :root { --rm-style-ready: 1; }
 
@@ -3459,6 +3459,10 @@ body.documentstyle #chat .mes [data-rabbit-mirror-independent-inline-anchor="tru
 .rm-cr-panel .rm-ca-grid{grid-template-columns:1fr;}
 .rm-ca-choice.rm-cr-go{background:var(--rm-ca-rose);color:#fff;font-weight:600;}
 .rm-ca-choice.rm-cr-go:hover,.rm-ca-choice.rm-cr-go:focus-visible{background:color-mix(in srgb,var(--rm-ca-rose) 85%,#000);}
+
+.rm-ca-panel.rm-sk-panel{--rm-ca-rose:var(--rh-primary,#b8687a);--rm-ca-ink:var(--rh-text,var(--SmartThemeBodyColor,#3a3236));}
+.rm-sk-panel .rm-ca-choice.rm-cr-go{color:var(--rh-on-primary,#fff);}
+.rm-sk-panel .rm-ca-choice:disabled{opacity:.55;}
 
 .rm-ca-panel.rm-av-panel{width:min(355px,100%);max-height:100%;display:flex;flex-direction:column;padding:0;overflow:hidden;}
 .rm-av-top{flex:0 0 auto;padding:24px 22px 12px;}
