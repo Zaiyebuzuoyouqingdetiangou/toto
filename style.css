@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.16.3');
+@import url('./settings-ui.css?rmv=4.18.5');
 
 :root { --rm-style-ready: 1; }
 
@@ -3762,12 +3762,16 @@ body.documentstyle #chat .mes [data-rabbit-mirror-independent-inline-anchor="tru
   backdrop-filter:none !important;
   -webkit-backdrop-filter:none !important;
 }
+
+#chat .rabbit-mirror-external-shell{ --rm-shell-header-pic:initial; --rm-shell-header-mix:initial; --rm-title-end:initial; }
 #chat .rabbit-mirror-external-shell[data-rm-source][data-rm-placement="external"] > details[data-rabbit-mirror-external-details="true"] > summary{
   width:100% !important;
   margin:0 !important;
   border:var(--rm-shell-border-width, 1px) solid var(--rm-shell-border, rgba(0,0,0,.12)) !important;
   box-shadow:0 4px 12px var(--rm-shell-shadow, rgba(0,0,0,.08)) !important;
-  background:var(--rm-shell-header-bg, var(--rm-shell-surface, var(--rm-shell-bg, var(--SmartThemeBlurTintColor, rgba(28,30,36,.92))))) !important;
+
+  background:var(--rm-shell-header-pic,) var(--rm-shell-header-bg, var(--rm-shell-surface, var(--rm-shell-bg, var(--SmartThemeBlurTintColor, rgba(28,30,36,.92))))) !important;
+  background-blend-mode:var(--rm-shell-header-mix, normal);
   color:var(--rm-shell-header-text, var(--rm-shell-text, inherit)) !important;
   -webkit-text-fill-color:currentColor !important;
   border-radius:var(--rm-shell-radius, 16px) !important;
@@ -4752,7 +4756,8 @@ details:has(> :is(.details-collapse-btn,[data-collapse-btn])) + [data-rm-face-sw
   margin:0 !important;
   border:1px solid var(--rm-shell-border, rgba(0,0,0,.12)) !important;
   box-shadow:0 4px 12px var(--rm-shell-shadow, rgba(0,0,0,.08)) !important;
-  background:var(--rm-shell-header-bg, var(--SmartThemeBlurTintColor, rgba(28,30,36,.92))) !important;
+  background:var(--rm-shell-header-pic,) var(--rm-shell-header-bg, var(--SmartThemeBlurTintColor, rgba(28,30,36,.92))) !important;
+  background-blend-mode:var(--rm-shell-header-mix, normal);
   color:var(--rm-shell-header-text, inherit) !important;
   -webkit-text-fill-color:currentColor !important;
   cursor:pointer !important;
