@@ -1,4 +1,4 @@
-@import url('./settings-ui.css?rmv=4.15.22');
+@import url('./settings-ui.css?rmv=4.15.23');
 
 :root { --rm-style-ready: 1; }
 
@@ -2502,6 +2502,17 @@ details + [data-rm-face-swipe-position="bottom"] .rabbit-mirror-face-swipe-bar b
 }
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-pending="true"] > details[data-rabbit-mirror-external-details="true"]{
   opacity:.76 !important;
+}
+
+#chat .rabbit-mirror-external-shell[data-rm-source="independent"] > .rabbit-mirror-resay-status:not(:has(~ details[open])){
+  position:relative !important;
+  top:auto !important;
+  left:auto !important;
+  transform:none !important;
+  display:block !important;
+  width:auto !important;
+  max-width:none !important;
+  margin:2px 4px 8px !important;
 }
 
 #chat .rabbit-mirror-external-shell[data-rm-source="independent"][data-rm-serial-preview] > .rabbit-mirror-resay-status{
